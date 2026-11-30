@@ -1,5 +1,6 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { cachedQuery } from "@/lib/db-cache";
 import { EXTERIORS, RARITIES, WEAPON_TYPES, raritySlug } from "@/lib/skins/cs2";
 import { loadSkinProducts } from "@/components/catalog/catalog-query";
 import { HANG_BAND, MERCH, PRICE_BANDS, TODAY_BAND } from "@/config/merchandising";
@@ -48,7 +49,9 @@ function rotatePerGroup(rows: { group: string; id: string }[], order: string[], 
   return out;
 }
 
-export async function getHomeData(): Promise<HomeData> {
+export const getHomeData = cachedQuery("home", loadHomeData);
+
+async function loadHomeData(): Promise<HomeData> {
   const claimed = new Set<string>();
   const claim = (ids: (string | null)[]) => ids.forEach((id) => id && claimed.add(id));
 
