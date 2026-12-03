@@ -568,7 +568,7 @@ export function CheckoutView() {
         ) : null}
         <div className="flex flex-col gap-3 border-t border-line pt-5">
           <PaymentLogos height={28} />
-          <p className="m-0 text-ui-sm text-ink-muted">Card payments are processed securely by {provider}. We never see or store your full card number.</p>
+          <p className="m-0 text-ui-sm text-ink-muted">Card payments are processed by {provider}.</p>
           <p className="m-0 text-ui-sm text-ink-muted">{t("review.threeDs")}</p>
         </div>
       </div>

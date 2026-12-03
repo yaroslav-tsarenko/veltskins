@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     title: "How delivery works",
-    description: "You pay by card, we send the CS2 skin to your Steam account as a trade offer, and you accept it in Steam. What your account needs and what happens if something goes wrong.",
+    description: "You order at checkout, we send the CS2 skin to your Steam account as a trade offer, and you accept it in Steam. What your account needs and what happens if something goes wrong.",
     path: "/how-it-works",
   });
 }
@@ -23,16 +23,17 @@ const r = STORE_POLICY.returns;
 const STEPS = [
   { title: "Sign in through Steam", body: "You sign in on Steam's own page. We receive your Steam ID and public profile name, which tells us which account the skin goes to. We never see your Steam password or Steam Guard codes." },
   { title: "Add your trade URL", body: "Your trade URL lets us send you a trade offer without being on your friends list. We check that it belongs to the Steam account you linked, and keep it for your next order." },
-  { title: "Pay by card", body: "You pay on the payment provider's secure page. Before you pay we re-confirm each price; if one has changed, you see the new price and decide." },
-  { title: "We send a trade offer", body: `Once your payment is confirmed we send the skin as a ${d.method}, ${d.usualTime}. If we can't deliver within ${d.deadlineHours} hours, we refund the item.` },
+  { title: "Pay at checkout", body: "Before you pay, checkout re-checks each item's price and availability and shows the final amount, the currency and the expected delivery time. Card payments are currently unavailable." },
+  { title: "We send a trade offer", body: `Once your payment is confirmed we send the skin as a ${d.method}, ${d.usualTime}. If delivery isn't complete within ${d.deadlineHours} hours of payment confirmation, we cancel and refund the item automatically.` },
   { title: "Accept it in Steam", body: `Open Steam, go to Inventory, then Trade Offers, and accept the offer. It only gives you the item you bought and never asks for anything from your inventory. ${d.offerExpiryNote}` },
 ];
 
 const BRANCHES = [
-  { label: "The offer expired", body: "Contact us with your order ID. Where possible we send the offer again; otherwise we refund the item." },
+  { label: "Delivery is late", body: "If we miss the delivery time shown before you paid, we email you a revised estimate and you can cancel the item for a full refund any time before it reaches your inventory." },
+  { label: "The offer expired", body: "Contact us with your order number. If the offer failed or expired for a reason on our side, we refund the item. A repeat offer is sent only if you agree." },
   { label: "Delivery failed", body: "If the offer can't be completed, for example because the trade URL changed or the inventory is private, we refund the item and tell you what to change." },
   { label: "Steam reversed the trade", body: `If Steam reverses the trade while the item is under trade protection, we refund the full price you paid for that item.` },
-  { label: "When the refund arrives", body: `Refunds go back to ${r.refundMethod} within ${r.refundDays} days. Your bank may take a few more working days to show it.` },
+  { label: "When the refund arrives", body: `Refunds go back to ${r.refundMethod}, in the currency you paid and with no fee from us, within ${r.refundDays} days. Your bank may take a few more working days to show it.` },
 ];
 
 export default function HowItWorksPage() {
@@ -52,7 +53,7 @@ export default function HowItWorksPage() {
             <SplitWords text="How delivery works" />
           </h1>
           <p className="m-0 mt-6 max-w-[52ch] font-display text-step-1 leading-[1.56] text-ink-muted">
-            You pay by card, we send the skin to your Steam account as a trade offer, and you accept it in Steam.
+            You order at checkout, we send the skin to your Steam account as a trade offer, and you accept it in Steam.
           </p>
         </div>
         <div className="hidden lg:col-span-4 lg:col-start-9 lg:flex lg:justify-end">

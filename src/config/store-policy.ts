@@ -72,19 +72,12 @@ export const STORE_POLICY = {
     chargeCurrencies: ["USD", "EUR", "GBP"],
   },
   orders: {
-    cancelBefore: "the Steam trade offer leaves us",
+    cancelBefore: "we send a valid Steam trade offer",
   },
   complaints: {
     acknowledgeTime: "within 1 business day",
     responseDays: 14,
   },
-  processors: [
-    { role: "Card payments", purpose: "Handles card payments on a hosted page of its own and carries out the 3-D Secure checks", name: null as string | null },
-    { role: "Item delivery partner", purpose: "Obtains the item you bought and dispatches the Steam trade offer to your account from your Steam ID and trade URL", name: null as string | null },
-    { role: "Steam (Valve Corporation)", purpose: "Authenticates you whenever you pick Steam sign-in, and conveys the trade offer into your account", name: "Valve Corporation" as string | null },
-    { role: "Website hosting and database", purpose: "Keeps the shop running and holds the account and order records", name: null as string | null },
-    { role: "Email delivery", purpose: "Dispatches the order, account and support email", name: null as string | null },
-  ],
   retention: {
     orderRecordsYears: 6,
     supportMessagesMonths: 24,

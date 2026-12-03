@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Secure checkout",
-    "description": "Give us contact and billing details, confirm which Steam account receives the lots, then pay on our provider's secure page."
+    "description": "Give us contact and billing details, confirm which Steam account receives the items and review the final amount and currency before you pay."
   },
   "title": "Checkout",
   "stepsLabel": "Checkout steps",
@@ -39,13 +39,13 @@
     "acceptLabelShort": "the Terms and Conditions together with the Refund policy",
     "pay": "Pay {amount}",
     "payPending": "Calculating total…",
-    "hosted": "Pressing Pay hands you to our provider's secure page, where the card details go in. No card number is ever typed on this site.",
-    "processedBy": "Card payments are processed securely by {provider}. A full card number is neither seen nor stored by us.",
-    "processedByProvider": "Our PCI DSS compliant provider handles the card processing. Your full card number is neither seen nor kept here.",
-    "threeDs": "Expect your bank to want the payment confirmed in its app, by way of 3-D Secure.",
+    "hosted": "Before you pay, checkout identifies the payment service that collects your card details.",
+    "processedBy": "Card payments are processed by {provider}.",
+    "processedByProvider": "Card payments are processed by our payment provider.",
+    "threeDs": "Your bank may ask you to authenticate the payment, for example in its app.",
     "steamTo": "Steam trade offer to {name}",
     "waiverLabelShort": "Request for immediate delivery",
-    "waiverNote": "Delivery cannot begin until you make that request. Once delivery begins, the {days}-day right to cancel no longer applies. <link>How cancelling works</link>."
+    "waiverNote": "Supply cannot begin until you make that request. Once a valid trade offer makes the item available to you, the {days}-day right to withdraw no longer applies. <link>How cancelling works</link>."
   },
   "totals": {
     "subtotal": "Subtotal",

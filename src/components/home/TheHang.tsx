@@ -133,7 +133,7 @@ export function TheHang({ liveCount, anchor, hang }: { liveCount: number; anchor
               <SplitWords text="Every skin hung, labelled and priced." />
             </h1>
             <p className="m-0 mt-7 max-w-[46ch] font-display text-step-1 leading-[1.56] text-ink-muted">
-              Counter-Strike 2 skins, catalogued one lot at a time, with the condition, the classification and the price printed on every label. Pay by card and we send the skin to your Steam
+              Counter-Strike 2 skins, catalogued one lot at a time, with the condition, the classification and the price printed on every label. Order at checkout and we send the skin to your Steam
               account as a trade offer.
             </p>
             <HeroSearch liveCount={liveCount} />

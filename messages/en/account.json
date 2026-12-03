@@ -107,7 +107,7 @@
     "itemsTitle": "Items",
     "deliveryTitle": "Delivery",
     "billingTitle": "Billing address",
-    "paymentMethod": "Settled by card on the provider's secure page.",
+    "paymentMethod": "Paid by card.",
     "totalsTitle": "Totals",
     "invoiceDownload": "Download invoice (PDF)",
     "helpTitle": "Something wrong with this purchase?",

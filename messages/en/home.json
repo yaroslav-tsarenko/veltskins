@@ -41,8 +41,8 @@
       "body": "Copy the trade URL out of your Steam inventory settings and paste it here. We verify it against the account you connected."
     },
     "pay": {
-      "title": "Settle on the secure page",
-      "body": "The card itself is handled on our provider's page. Prices get one final check before anything is charged."
+      "title": "Check out",
+      "body": "Prices and availability get one final check, and checkout shows the final amount and currency before you pay. Card payments are not switched on yet."
     },
     "accept": {
       "title": "Accept the trade offer",

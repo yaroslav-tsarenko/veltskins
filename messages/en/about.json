@@ -31,7 +31,7 @@
     "title": "How ordering works",
     "order": {
       "label": "Payment",
-      "body": "Pay by card ({cardMethods}) on our payment provider's secure page. Prices can be shown in {currencies}.",
+      "body": "Card payments are currently unavailable. When they are enabled, checkout shows the payment methods, the final amount and the currency before you pay. Prices can be shown in {currencies}.",
       "link": "Payment policy"
     },
     "delivery": {
@@ -41,12 +41,12 @@
     },
     "guarantee": {
       "label": "Item guarantee",
-      "body": "If we cannot deliver an item within {hours} hours, or Steam reverses the trade, we refund it within {refundDays} days.",
+      "body": "If an item becomes unavailable after payment, isn't delivered within {hours} hours, or Steam reverses the trade, we refund it in full within {refundDays} days.",
       "link": "Item guarantee"
     },
     "withdrawal": {
       "label": "Cancelling",
-      "body": "Cancelling is free right up to the point delivery starts. Once it has started at your own request, the {days}-day cancellation right is spent.",
+      "body": "Cancelling is free until we send a valid Steam trade offer, and a delayed item can be cancelled before it arrives. If you ask for immediate delivery, the {days}-day right to withdraw can end once supply begins.",
       "link": "Refund policy"
     }
   },

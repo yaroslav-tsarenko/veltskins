@@ -57,7 +57,7 @@ export function SkinDetailTabs({ skin, className }: { skin: SkinSummary | null; 
       <p className="m-0">
         We send your skin as a {d.method} after your payment is confirmed, {d.usualTime}. Accept the offer in Steam to receive it. {d.offerExpiryNote}
       </p>
-      <p className="m-0 mt-4">If we cannot deliver within {d.deadlineHours} hours of payment confirmation, we refund the item.</p>
+      <p className="m-0 mt-4">If delivery isn’t complete within {d.deadlineHours} hours of payment confirmation, we cancel and refund the item automatically.</p>
       <p className="m-0 mt-4">
         Steam may keep items you receive under trade protection for up to {d.tradeProtectionDays} days. Without the Steam Guard Mobile Authenticator a trade hold can last up to {d.tradeHoldMaxDays} days. These are Valve’s rules.
       </p>

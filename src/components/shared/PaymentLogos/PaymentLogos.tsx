@@ -4,17 +4,17 @@ import { cn } from "@/lib/utils/cn";
 const LOGOS = [
   { src: "/payments/visa.svg", alt: "Visa", ratio: 2501 / 1384, key: "visa" },
   { src: "/payments/mastercard.svg", alt: "Mastercard", ratio: 2501 / 1384, key: "mastercard" },
-  { src: "/payments/pci-dss.svg", alt: "PCI DSS compliant", ratio: 2501 / 1384, key: "pci" },
 ] as const;
+// No PCI DSS badge: the store does not take card payments yet and has no compliance
+// evidence (an AoC from the payment provider) to back the claim.
 
 export interface PaymentLogosProps {
   height?: 20 | 24 | 28;
-  withPci?: boolean;
   className?: string;
 }
 
-export function PaymentLogos({ height = 28, withPci = true, className }: PaymentLogosProps) {
-  const logos = withPci ? LOGOS : LOGOS.filter((l) => l.key !== "pci");
+export function PaymentLogos({ height = 28, className }: PaymentLogosProps) {
+  const logos = LOGOS;
   return (
     <ul
       aria-label="Accepted payments"

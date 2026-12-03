@@ -36,6 +36,8 @@ export const FAQ_VALUES = {
 export const faqLinkTags = {
   returns: (chunks: ReactNode) => <Link href="/policies/returns">{chunks}</Link>,
   warranty: (chunks: ReactNode) => <Link href="/policies/warranty">{chunks}</Link>,
+  shipping: (chunks: ReactNode) => <Link href="/policies/shipping">{chunks}</Link>,
+  payment: (chunks: ReactNode) => <Link href="/policies/payment">{chunks}</Link>,
   privacy: (chunks: ReactNode) => <Link href="/policies/privacy">{chunks}</Link>,
   policies: (chunks: ReactNode) => <Link href="/policies">{chunks}</Link>,
 };
@@ -43,6 +45,8 @@ export const faqLinkTags = {
 export const faqPlainTags = {
   returns: (chunks: string) => chunks,
   warranty: (chunks: string) => chunks,
+  shipping: (chunks: string) => chunks,
+  payment: (chunks: string) => chunks,
   privacy: (chunks: string) => chunks,
   policies: (chunks: string) => chunks,
 };

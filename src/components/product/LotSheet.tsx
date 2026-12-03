@@ -280,7 +280,7 @@ export function LotSheet({ product, breadcrumbs, exteriors, markSwitch, weaponHr
         <li className="flex items-center gap-3 border-b border-line py-3.5">
           <LockKeyhole size={18} aria-hidden="true" className="text-ink" />
           <p className="m-0 flex-1 text-ui-md text-ink">Card payment</p>
-          <PaymentLogos height={20} withPci={false} />
+          <PaymentLogos height={20} />
         </li>
         <li className="flex items-center gap-3 border-b border-line py-3.5">
           <CircleHelp size={18} aria-hidden="true" className="text-ink" />
