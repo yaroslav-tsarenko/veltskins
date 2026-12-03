@@ -71,4 +71,4 @@ export const POLICY_FACTS = {
   restrictedTerritoriesStatement: RESTRICTED_TERRITORIES_STATEMENT,
 } as const;
 
-export { money as formatPolicyMoney, listJoin };
+export { money as formatPolicyMoney, listJoin, longDate as formatPolicyDate };

@@ -7,7 +7,8 @@ import { Accordion, AccordionItem } from "@/components/ui/Accordion";
 import { Plate } from "@/components/ui/Plate";
 import { COMPANY } from "@/lib/company";
 import { BRAND } from "@/lib/brand";
-import { POLICY_FACTS } from "@/lib/policy-facts";
+import { formatPolicyDate } from "@/lib/policy-facts";
+import { STORE_POLICY } from "@/config/store-policy";
 import { cn } from "@/lib/utils/cn";
 import { POLICY_SLUGS, policyHref, type PolicySlug } from "./policies";
 import { PolicyJump } from "./PolicyJump";
@@ -53,7 +54,10 @@ export function policyMetadata(slug: PolicySlug, description: string) {
   };
 }
 
-export async function PolicyLayout({ slug, title: titleProp, lastUpdated = POLICY_FACTS.lastUpdated, intro, sections, children }: PolicyLayoutProps) {
+export async function PolicyLayout({ slug, title: titleProp, lastUpdated: lastUpdatedProp, intro, sections, children }: PolicyLayoutProps) {
+  // Policy pages show their own revision date; other pages pass a formatted date or null.
+  const updatedIso = lastUpdatedProp === undefined ? (slug ? STORE_POLICY.policyUpdated[slug] : STORE_POLICY.policiesLastUpdated) : null;
+  const lastUpdated = updatedIso ? formatPolicyDate(updatedIso) : lastUpdatedProp;
   const t = await getTranslations("policies");
   const title = titleProp ?? (slug ? t(`items.${slug}.title`) : "");
   const entries = POLICY_SLUGS.map((s) => ({ slug: s, href: policyHref(s), title: t(`items.${s}.title`) }));
@@ -126,7 +130,7 @@ export async function PolicyLayout({ slug, title: titleProp, lastUpdated = POLIC
             {lastUpdated ? (
               <div className="mt-5">
                 <Plate variant="neutral">
-                  <time dateTime={lastUpdated === POLICY_FACTS.lastUpdated ? POLICY_FACTS.lastUpdatedIso : undefined}>{t("lastUpdated", { date: lastUpdated })}</time>
+                  <time dateTime={updatedIso ?? undefined}>{t("lastUpdated", { date: lastUpdated })}</time>
                 </Plate>
               </div>
             ) : null}

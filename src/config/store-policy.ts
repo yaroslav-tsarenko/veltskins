@@ -1,6 +1,9 @@
 import { COMPANY } from "@/lib/company";
 
 const POLICY_DATE = "2026-10-06";
+// Publication date of the December 2026 amendments (terms, delivery, refunds, guarantee,
+// payment and privacy). Pages that were not amended keep POLICY_DATE.
+const AMENDMENT_DATE = "2026-12-03";
 
 export const STORE_POLICY = {
   currency: "USD",
@@ -41,10 +44,23 @@ export const STORE_POLICY = {
     maxItemsPerOrder: 10,
   },
   minAge: 18,
-  policiesLastUpdated: POLICY_DATE,
+  /** Most recent revision of any policy page. */
+  policiesLastUpdated: AMENDMENT_DATE,
+  /** Revision date shown on each policy page. */
+  policyUpdated: {
+    terms: AMENDMENT_DATE,
+    privacy: AMENDMENT_DATE,
+    cookies: POLICY_DATE,
+    returns: AMENDMENT_DATE,
+    shipping: AMENDMENT_DATE,
+    payment: AMENDMENT_DATE,
+    warranty: AMENDMENT_DATE,
+    complaints: POLICY_DATE,
+    "acceptable-use": POLICY_DATE,
+  },
   waiver: {
-    version: POLICY_DATE,
-    text: "I want delivery to begin as soon as my payment goes through, and I accept that my right to cancel ends once the trade offer has been sent.",
+    version: AMENDMENT_DATE,
+    text: "I request immediate delivery before the end of the withdrawal period. I acknowledge that I will lose my statutory right to withdraw once supply of the digital item begins.",
   },
   support: {
     replyTime: "within 1 business day",

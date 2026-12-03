@@ -10,17 +10,19 @@ export const generateMetadata = policyMetadata(
 const sections: PolicySection[] = [
   {
     id: "how",
-    title: "The mechanics of delivery",
+    title: "Availability and delivery",
     body: (
       <>
         <p>
-          Nothing is posted and nothing is charged for carriage. A lot you buy reaches you as a {F.deliveryMethod} addressed to the
-          Steam account tied to your {F.brand} account, at the trade URL you stored. The offer originates from a delivery account
-          holding the lot, not from some individual on the other side of a trade.
+          We check availability before payment. If a selected item is unavailable, you cannot pay for it. If availability changes in
+          your basket, we tell you and let you review the remaining items before proceeding. We do not take advance payments or back
+          orders for unavailable items.
         </p>
         <p>
-          We request the offer as soon as our payment provider confirms your payment, and offers go out {F.deliveryUsual}. Where an
-          order contains several lots, each is delivered on its own, so more than one offer may arrive.
+          Once payment is confirmed, {F.company} purchases the item from its supplier and sends a Steam trade offer from a Steam account
+          it controls. The offer is addressed to the Steam account linked to your order and sent to the trade URL you provided. Items
+          normally go out within a few minutes after payment confirmation. We show the expected delivery timeframe before payment.
+          Separate items may arrive in separate offers. Digital delivery is free.
         </p>
       </>
     ),
@@ -66,39 +68,39 @@ const sections: PolicySection[] = [
   },
   {
     id: "protection",
-    title: "Trade protection and trade holds at Steam",
+    title: "Steam restrictions and Trade Protection",
     body: (
-      <>
-        <p>
-          A lot received in a trade can be put under trade protection by Steam for as long as {F.tradeProtectionDays} days. Throughout
-          that period it sits in your inventory and plays in game as normal, but it cannot be traded away or listed on the Steam
-          Community Market.
-        </p>
-        <p>
-          Where the Steam Guard Mobile Authenticator has been active on your account for fewer than 7 days, Steam may additionally hold
-          the trade for up to {F.tradeHoldMaxDays} days before the lot lands. Valve sets both periods and neither can be shortened by
-          us.
-        </p>
-        <p>
-          Should Steam reverse a trade inside the protection period, taking the lot back out of your inventory, we return what you paid
-          for it. The <Link href="/policies/warranty">Item guarantee</Link> covers this.
-        </p>
-      </>
+      <p>
+        Steam controls whether an account can send or accept a trade and may impose trading restrictions or holds. If a restriction
+        prevents or delays your delivery, section 5 applies. After a successful {F.game} trade, Steam’s {F.tradeProtectionDays}-day
+        Trade Protection period may restrict what you can do with the item and allow the trade to be reversed. An item that is already
+        in your inventory is delivered even while Trade Protection applies. If Steam reverses the delivery trade during that period and
+        removes the item from your inventory, we refund the price paid for the affected item.
+      </p>
     ),
   },
   {
     id: "failed",
-    title: "When a lot does not arrive",
+    title: "Delays, cancellation and failed delivery",
     body: (
       <>
         <p>
-          Fail to deliver within {F.deliveryDeadlineHours} hours of the payment being confirmed and we refund the price paid for that
-          lot, inside {F.refundDays} days, to {F.refundMethod}. You get an email when this happens.
+          If we learn that we cannot meet the delivery timeframe shown before you paid, we email you without undue delay. The email
+          identifies the affected item, gives a revised delivery estimate and explains how to cancel for a full refund. If a reliable
+          estimate is unavailable, we explain that, offer cancellation immediately and update you when we can give a revised estimate.
+          This process applies to every delivery delay, whatever its cause.
         </p>
         <p>
-          Sometimes the obstacle lies with the Steam account: a trade URL that is wrong or out of date, an inventory kept private, a
-          trade ban or cooldown, a Steam Guard restriction. Your order page names the cause. Put the account setting right and, once the
-          refund has landed, buy again.
+          You may wait within the {F.deliveryDeadlineHours}-hour delivery limit or cancel the affected item before delivery is
+          complete. To cancel, reply to the delay email or write to {F.email} with your order number. If you cancel, we stop processing
+          the affected item and refund its full price. If an item becomes unavailable after payment, we cancel it and issue a full
+          refund.
+        </p>
+        <p>
+          If delivery is still incomplete {F.deliveryDeadlineHours} hours after payment confirmation, we cancel and refund the affected
+          item automatically, without waiting for a request or restarting the clock. This applies when an offer has been sent but the
+          item has not reached your inventory. We confirm cancellation and refund by email. Other items in the same order may still be
+          delivered. See the <Link href="/policies/returns">Refund Policy</Link> for refund timing.
         </p>
       </>
     ),
@@ -114,11 +116,11 @@ const sections: PolicySection[] = [
   },
   {
     id: "ownership",
-    title: "The point at which the lot is yours",
+    title: "When delivery is complete",
     body: (
       <p>
-        Delivery is done once you have accepted the offer and the lot shows in your Steam inventory, where it then sits under
-        Steam’s terms of service. Anything else about an order: {F.email}.
+        Delivery is complete when you have accepted the Steam trade offer and the purchased item appears in your Steam inventory. Your
+        order page shows whether an offer has been sent or the item has been delivered.
       </p>
     ),
   },

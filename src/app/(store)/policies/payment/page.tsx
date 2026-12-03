@@ -4,53 +4,44 @@ import { POLICY_FACTS as F } from "@/lib/policy-facts";
 
 export const generateMetadata = policyMetadata(
   "payment",
-  `Card payment at ${F.brand}: ${F.cardMethods} on a PCI DSS compliant hosted page, prices in ${F.currencies}, and a full card number that never touches our systems.`,
+  `Payments at ${F.brand}: current card checkout availability, prices in ${F.currencies}, currency conversion, tax, payment confirmation and refunds.`,
 );
 
 const sections: PolicySection[] = [
   {
     id: "methods",
-    title: "What we take",
+    title: "Payment availability",
     body: (
-      <>
-        <p>Credit and debit cards carrying {F.cardMethods} are the only means of payment here. Nothing else is accepted.</p>
-        <p>
-          Payment happens on a page hosted by{" "}
-          {F.paymentProviderNamed ? `${F.paymentProviderNamed}, whose platform is PCI DSS compliant` : "our payment provider, whose platform is PCI DSS compliant"}.
-          Choosing Pay at checkout hands you over to that page for your card details, and returns you to {F.brand} once the payment has
-          gone through.
-        </p>
-      </>
+      <p>
+        Card payments are currently unavailable. The catalogue can be browsed, but you cannot place a paid order while checkout is
+        disabled. Once payments are enabled, checkout will show the available payment methods, the final amount and the transaction
+        currency before you pay.
+      </p>
     ),
   },
   {
     id: "security",
-    title: "Where your card details go",
+    title: "Card details and authentication",
     body: (
-      <>
-        <p>
-          <strong>A full card number is something we neither hold nor handle.</strong>{" "}
-          Number, expiry and security code are typed into the provider’s page; none of the three crosses our website. The outcome
-          of the payment and a transaction reference are all we are told.
-        </p>
-        <p>
-          Every payment runs through 3-D Secure and Strong Customer Authentication, so expect your bank to seek confirmation — from
-          inside its app, say, or by one-time code. Skip that step and the money is not taken.
-        </p>
-      </>
+      <p>
+        When card checkout is enabled, the checkout process will show where card details are entered and identify any third-party
+        payment service that collects them. Your card issuer may require an authentication step to authorise the transaction. Please do
+        not send card details, security codes or authentication codes by email or through our contact form.
+      </p>
     ),
   },
   {
     id: "currencies",
-    title: "Currency",
+    title: "Currency and conversion",
     body: (
-      <>
-        <p>
-          Browsing and paying are both possible in {F.currencies}. We price in {F.baseCurrency} and convert into the others at the rate
-          we hold at the time. The checkout total, in whichever currency you picked, is the sum we charge.
-        </p>
-        <p>A card denominated in another currency may be converted by your issuer, which can add a fee of its own. That fee is not ours and not within our control.</p>
-      </>
+      <p>
+        Catalogue prices may be displayed in {F.currencies}. {F.baseCurrency} is the base pricing currency. The currencies available
+        for payment are shown at checkout. Before you authorise payment, we show the final amount and the transaction currency. Those
+        are the amount and currency submitted for payment. If we convert a catalogue price into another checkout currency, the rate used
+        and any charge payable to us for the conversion are shown before payment. If an optional currency conversion is offered at
+        payment, its rate, any fee or markup, and both currency amounts must be shown before you make your choice. Your card issuer may
+        separately convert the charge or apply its own fee under your card terms.
+      </p>
     ),
   },
   {
@@ -67,19 +58,13 @@ const sections: PolicySection[] = [
   },
   {
     id: "when-charged",
-    title: "When the money leaves",
+    title: "Payment confirmation",
     body: (
-      <>
-        <p>
-          The charge happens the moment you finish on the provider’s page. Confirming the order, emailing you and asking for your
-          items to be delivered all wait until the provider has told us the payment succeeded. A declined or abandoned payment means no
-          charge and no delivery.
-        </p>
-        <p>
-          Where a payment fails, re-check the card details and whether your bank has approved it, then try once more. If it keeps
-          failing, your bank will know why — or write to {F.email}.
-        </p>
-      </>
+      <p>
+        When payments are enabled, we begin processing an order after successful payment is confirmed and then send the order
+        confirmation by email. If your card shows a pending or completed charge and you have not received an order confirmation,
+        contact {F.email} before trying again.
+      </p>
     ),
   },
   {
@@ -87,18 +72,18 @@ const sections: PolicySection[] = [
     title: "Refunds",
     body: (
       <p>
-        Money comes back to the same card, in the same currency, inside {F.refundDays} days, on the terms set out in the{" "}
-        <Link href="/policies/returns">Refund policy</Link>. A different card or account cannot be used.
+        Refunds are issued to the original payment method in the original transaction currency, without a refund fee from us, as
+        explained in the <Link href="/policies/returns">Refund Policy</Link>.
       </p>
     ),
   },
   {
     id: "statement",
-    title: "On your bank statement",
+    title: "Unrecognised transactions",
     body: (
       <p>
-        Depending on your bank, the entry reads either {F.company} or {F.brand}. Before you query an unfamiliar charge with the bank,
-        email {F.email} and we will trace the order for you.
+        If you see a transaction you do not recognise, contact your card issuer promptly. You may also email {F.email} with the date,
+        amount and any order reference so we can help identify it.
       </p>
     ),
   },

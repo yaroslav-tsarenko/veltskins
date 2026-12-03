@@ -40,10 +40,11 @@ const sections: PolicySection[] = [
           {F.minAge} is sold to.
         </p>
         <p>
-          Our customers are private individuals stocking their own Steam inventory. Treat {F.brand} as a shop rather than a trading
-          venue: the items on sale are items we have sourced and own, and there is no facility here for customers to sell, list or swap
-          anything between themselves. Buy for resale or for any other commercial purpose and the consumer protections described in
-          these terms will not cover that order.
+          {F.company}, trading as {F.brand}, is the seller under your contract. We source the items listed in our catalogue from a
+          digital item supplier and purchase the item from that supplier after we receive confirmation of your payment. {F.brand}{" "}
+          handles your order, delivers the item from a Steam account controlled by {F.company} and deals with any delivery problems or
+          refunds. The store is for private purchases. Customers cannot list, sell or exchange items with one another through{" "}
+          {F.brand}.
         </p>
         <p>
           Receiving an item requires a Steam account in good standing. Whatever you give us at checkout — your name, email address,
@@ -99,23 +100,30 @@ const sections: PolicySection[] = [
     title: "From basket to contract",
     body: (
       <>
-        <ol>
-          <li>Sign in, connect your Steam account and store your Steam trade URL against it.</li>
-          <li>Fill your bag, then open checkout and give us your contact details and billing address.</li>
-          <li>We re-check every price. Should one have risen, the revised total is put in front of you before payment is possible.</li>
-          <li>Tick the box accepting these terms, tick the separate box asking for delivery to begin at once, then choose Pay.</li>
-          <li>Our payment provider’s hosted page opens and you pay there by card.</li>
-          <li>
-            A confirmation email follows as soon as the provider tells us the payment succeeded. That email is the moment your contract
-            with {F.company} comes into existence.
-          </li>
-        </ol>
         <p>
-          Because a listing is a single item, it can be bought once in any one order, and an order may hold up to{" "}
-          {F.maxItemsPerOrder} items. Up until the contract exists we are free to decline the order; afterwards we may cancel it and
-          refund you in full. We would do either where the item has gone, where the price or the description shown was plainly wrong,
-          where your Steam account is unable to receive a trade offer, where the order traces back to a restricted country or
-          territory, or where the payment looks fraudulent. Either way an email explains what happened.
+          Sign in, link the Steam account that will receive your items and enter its Steam trade URL. Select your items and provide the
+          contact and billing details requested at checkout.
+        </p>
+        <p>
+          We check the price and availability of each item again before payment. If an item becomes unavailable, checkout blocks
+          payment for that item. You can remove it and review the revised order. If a price changes, we show the revised total before
+          you decide whether to pay. We do not accept advance payment for unavailable items or place them on back order.
+        </p>
+        <p>
+          When checkout is available, review the order, final amount, transaction currency and expected delivery timeframe before
+          paying. Accept these terms and use the separate checkbox if you are proceeding with immediate delivery under section 9.
+          Payment availability is shown at checkout. You cannot place a paid order while checkout is disabled.
+        </p>
+        <p>
+          After payment is confirmed, we send you an order confirmation by email. Your contract with {F.company} is formed when we send
+          that email. If an item becomes unavailable after payment, we notify you, cancel the affected item and refund the full amount
+          paid for it. We do not substitute another item without your agreement. If we cannot accept an order for another reason, such
+          as a restriction on your Steam account, an obvious pricing error or suspected fraud, we inform you and refund any amount
+          already taken for the affected order or item.
+        </p>
+        <p>
+          Each listing represents one item. You may buy one unit of each listing in the same order, up to {F.maxItemsPerOrder} items
+          per order.
         </p>
       </>
     ),
@@ -126,20 +134,17 @@ const sections: PolicySection[] = [
     body: (
       <>
         <p>
-          Prices appear in {F.currencies}. {F.baseCurrency} is the currency we price in; the other figures are that price converted at
-          the rate we hold at the time. Whichever currency you chose when ordering is the currency you are charged in, and the total you
-          saw before paying is the total that leaves your account. Where your card is denominated in something else, your issuer may
-          apply a foreign exchange fee of its own.
+          Catalogue prices may be displayed in {F.currencies}. {F.baseCurrency} is our base pricing currency. If a purchase is available
+          in another currency, the final checkout total reflects the conversion used for your order. Before payment, checkout shows the
+          total, the transaction currency and any applicable tax or charge payable to us. Delivery is free. The final amount and
+          transaction currency you approve are the amount and currency submitted for payment. Your card issuer may separately apply its
+          own exchange rate or charge.
         </p>
-        {F.vatRegistered ? (
-          <p>Prices are inclusive of VAT at whichever rate applies to your order.</p>
-        ) : (
-          <p>
-            {F.company} holds no VAT registration. VAT is therefore not charged, nothing is added for it at checkout, and no VAT line
-            appears on your confirmation or on your invoice.
-          </p>
-        )}
-        <p>Delivery costs nothing. What checkout totals is the whole of what you pay.</p>
+        <p>
+          {F.company} is currently not registered for UK VAT. The availability and tax treatment of a purchase depend on the billing
+          country and the rules that apply to that transaction. Any tax we are required to collect is shown in the total before you
+          pay.
+        </p>
       </>
     ),
   },
@@ -147,18 +152,12 @@ const sections: PolicySection[] = [
     id: "payment",
     title: "Paying",
     body: (
-      <>
-        <p>
-          {F.cardMethods} cards are accepted. The card form itself belongs to {F.paymentProvider} and is hosted on their PCI DSS
-          compliant page, so your full card number is never seen by us and never stored by us. Expect your bank to ask you to approve
-          the payment through 3-D Secure, typically inside its own app.
-        </p>
-        <p>
-          Completing that page is what charges your card. Only once the provider has confirmed the money to us do we ask for your items
-          to be delivered. A declined card means no order was placed. The <Link href="/policies/payment">Payment policy</Link> goes
-          into more detail.
-        </p>
-      </>
+      <p>
+        Checkout shows the payment methods available for your order. Card checkout is currently unavailable. When enabled, checkout will
+        identify any third-party payment service used to collect your card details and show the final amount and currency before you
+        authorise payment. Your card issuer may require additional authentication. Delivery processing begins after successful payment
+        is confirmed. See the <Link href="/policies/payment">Payment Policy</Link>.
+      </p>
     ),
   },
   {
@@ -167,44 +166,41 @@ const sections: PolicySection[] = [
     body: (
       <>
         <p>
-          Each item travels as a {F.deliveryMethod} addressed to the Steam account you connected, sent to the trade URL held in your
-          account. We send it {F.deliveryUsual}. The delivery counts as made when you have accepted the offer and the item sits in your
-          Steam inventory.
+          We normally send the Steam trade offer within a few minutes after payment is confirmed. The expected timeframe is shown before
+          payment. The offer is sent to the trade URL linked to your order from a Steam account controlled by {F.company}. If you buy
+          several items, you may receive a separate offer for each.
         </p>
         <p>
-          Accept before the offer lapses. {F.offerExpiryNote} Before you accept, satisfy yourself that the offer contains the item you
-          bought and that it requests nothing from your own inventory in return.
-        </p>
-        <p>
-          Steam itself may hold a newly received item under trade protection for as long as {F.tradeProtectionDays} days, and while that
-          runs the item can be neither traded nor sold. Accounts not running the Steam Guard Mobile Authenticator may additionally meet
-          a trade hold lasting up to {F.tradeHoldMaxDays} days. Both are Valve’s rules and outside our control. The{" "}
-          <Link href="/policies/shipping">Delivery via Steam policy</Link> sets them out fully.
+          Accept a valid offer before its stated expiry. Delivery is complete when you accept the offer and the item appears in your
+          Steam inventory. Steam may apply restrictions, including Trade Protection after delivery. Our{" "}
+          <Link href="/policies/shipping">Delivery Policy</Link> explains the delay, cancellation and refund process.
         </p>
       </>
     ),
   },
   {
     id: "cancel",
-    title: "Cancellation and the consent you give",
+    title: "Cancellation and immediate delivery",
     body: (
       <>
         <p>
-          A contract for digital content ordinarily carries a {F.withdrawalDays} day cancellation window — under the Consumer Contracts
-          (Information, Cancellation and Additional Charges) Regulations 2013 for customers in the UK, and under the Consumer Rights
-          Directive for customers in the EU. That window closes as soon as delivery of the digital content has started, provided you
-          expressly consented to it starting and acknowledged that consenting costs you the right.
+          Consumers generally have {F.withdrawalDays} days from conclusion of a distance contract to withdraw from a purchase of digital
+          content. If you expressly request immediate supply and acknowledge the consequence for your withdrawal right, that right may
+          end when supply begins, provided we have given you the required confirmation of your consent and acknowledgement. Payment
+          confirmation and internal sourcing of the item do not start supply. A Steam trade offer must be valid and make the purchased
+          item available for you to receive.
         </p>
         <p>
-          That consent is taken at checkout through a box of its own, left unticked until you tick it, reading:
-          “{F.waiverText}” No order can be submitted while it is untouched. The moment you tick it and the exact wording
-          shown to you are both recorded, and the wording is repeated back to you in the confirmation email. Delivery starts with the
-          trade offer, which goes out as soon as your payment clears.
+          For immediate delivery, checkout asks you to select a separate box that is unticked by default. The box requests supply
+          before the withdrawal period ends and records your acknowledgement that you lose the statutory withdrawal right once supply
+          begins, where the legal conditions are met. We record your selection and confirm it in the order email.
         </p>
         <p>
-          Cancelling costs nothing provided you do it before {F.cancelBefore}. Send the request to {F.email} or through the{" "}
-          <Link href="/contact">contact form</Link>, quoting your order number. Where the offer has yet to leave us, the order is
-          cancelled and refunded in full.
+          You can cancel free of charge before we send the valid Steam trade offer. If delivery is delayed, you can also cancel the
+          affected item before delivery is complete, as described in the <Link href="/policies/shipping">Delivery Policy</Link>.
+          Contact {F.email} or use our <Link href="/contact">contact form</Link>, quoting your order number. You may also use any
+          online withdrawal function made available to you. Your rights if an item is not delivered, is faulty or differs from its
+          description still apply.
         </p>
       </>
     ),
@@ -215,16 +211,15 @@ const sections: PolicySection[] = [
     body: (
       <>
         <p>
-          Four situations return the price of an item to you: we fail to deliver it inside {F.deliveryDeadlineHours} hours of the
-          payment being confirmed; the trade offer fails or lapses for a reason that lies with us; Steam reverses the trade while the
-          item remains under trade protection; or you cancel before {F.cancelBefore}. Payment comes back to{" "}
-          {F.refundMethod} inside {F.refundDays} days, in the currency you paid.
+          We refund the full amount paid for the affected item if it becomes unavailable after payment, is not delivered within{" "}
+          {F.deliveryDeadlineHours} hours after payment confirmation, or is cancelled in accordance with section 9. We also refund
+          where delivery fails or an offer expires for a reason on our side, a Steam account restriction prevents delivery, or Steam
+          reverses the delivery trade during Trade Protection. For items that are faulty or differ from the order, the remedies in our{" "}
+          <Link href="/policies/returns">Refund Policy</Link> and your statutory rights apply.
         </p>
         <p>
-          Where the obstacle is your own Steam account — a trade URL that no longer works, an inventory set to private, a trade ban, a
-          Steam Guard restriction — we will say so and refund the item. Once an item has landed in your Steam inventory it is not
-          refundable, the <Link href="/policies/warranty">Item guarantee</Link> aside. The{" "}
-          <Link href="/policies/returns">Refund policy</Link> carries the full detail.
+          Refunds go to the original payment method in the original transaction currency, without a refund fee from us. See the{" "}
+          <Link href="/policies/returns">Refund Policy</Link> for timing.
         </p>
       </>
     ),
@@ -286,13 +281,13 @@ const sections: PolicySection[] = [
   },
   {
     id: "outside-control",
-    title: "Disruption beyond our reach",
+    title: "Delivery disruptions",
     body: (
       <p>
-        Your order may be held up by something we do not control — Steam going down, Valve rewriting how trading works, a break in
-        service at our delivery partner. When that happens you hear from us at the earliest point we can tell you, and we take the
-        reasonable steps open to us to shorten the delay. Where delivery proves impossible inside{" "}
-        {F.deliveryDeadlineHours} hours, the item is refunded.
+        If any issue makes us unable to meet the expected delivery timeframe shown before payment, we notify you by email without undue
+        delay and explain your options under the <Link href="/policies/shipping">Delivery Policy</Link>. This applies regardless of the
+        cause, including Steam outages or restrictions, supplier issues and problems with the receiving Steam account. The{" "}
+        {F.deliveryDeadlineHours}-hour limit for completing delivery continues to run from payment confirmation.
       </p>
     ),
   },

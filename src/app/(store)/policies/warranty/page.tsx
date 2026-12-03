@@ -4,7 +4,7 @@ import { POLICY_FACTS as F } from "@/lib/policy-facts";
 
 export const generateMetadata = policyMetadata(
   "warranty",
-  `The ${F.brand} guarantee: a lot we cannot deliver, or a trade Steam reverses while the lot is protected, puts the price you paid back on your card.`,
+  `The ${F.brand} guarantee: a full refund for an item that becomes unavailable, is not delivered within 24 hours, fails on our side, is reversed by Steam or does not match its listing.`,
 );
 
 const sections: PolicySection[] = [
@@ -13,16 +13,16 @@ const sections: PolicySection[] = [
     title: "What the guarantee covers",
     body: (
       <>
-        <p>{F.guarantee}</p>
-        <ul>
-          <li>Delivery does not happen within {F.deliveryDeadlineHours} hours of the payment being confirmed.</li>
-          <li>An offer we sent fails, or runs out, for a reason that is ours.</li>
-          <li>Steam reverses the trade during trade protection — up to {F.tradeProtectionDays} days from delivery — and the lot leaves your inventory.</li>
-          <li>The lot delivered departs from the market name, exterior or quality published on the listing.</li>
-        </ul>
         <p>
-          A second attempt at the same lot may be offered in place of money. The choice is yours: ask for the refund and it reaches{" "}
-          {F.refundMethod} inside {F.refundDays} days.
+          We refund the full amount paid for an item if it becomes unavailable after payment or does not reach your Steam inventory
+          within {F.deliveryDeadlineHours} hours after payment confirmation. We also refund an item if delivery fails for a reason on
+          our side, Steam reverses the delivery trade during Trade Protection and removes the item from your inventory, or the item
+          does not match the listed market name, exterior or quality.
+        </p>
+        <p>
+          If the original delivery timeframe is missed, we notify you and you can cancel the affected item before delivery is complete.
+          A repeat attempt may be offered if appropriate and if you agree. It does not delay a refund you are entitled to or extend the{" "}
+          {F.deliveryDeadlineHours}-hour delivery limit. Your statutory rights continue to apply.
         </p>
       </>
     ),
@@ -49,22 +49,27 @@ const sections: PolicySection[] = [
     id: "claim",
     title: "Making a claim",
     body: (
-      <ol>
-        <li>Email {F.email}, or use the <Link href="/contact">contact form</Link>, naming the order number and the lot in question.</li>
-        <li>For a reversed trade, give us the date the lot left your inventory; a screenshot of your Steam inventory history is useful.</li>
-        <li>We examine the trade record and come back {F.replyTime}.</li>
-        <li>A covered claim puts that lot’s price back on your card inside {F.refundDays} days, or sends the lot again if that suits you better.</li>
-      </ol>
+      <>
+        <ol>
+          <li>Email {F.email}, or use the <Link href="/contact">contact form</Link>, naming the order number and the lot in question.</li>
+          <li>For a reversed trade, give us the date the lot left your inventory; a screenshot of your Steam inventory history is useful.</li>
+          <li>We examine the trade record and come back {F.replyTime}.</li>
+        </ol>
+        <p>
+          We issue an eligible refund to the original payment method under the <Link href="/policies/returns">Refund Policy</Link>. If
+          you agree to a repeat attempt, the <Link href="/policies/shipping">Delivery Policy</Link> applies.
+        </p>
+      </>
     ),
   },
   {
     id: "automatic",
-    title: "Claims that need no claim",
+    title: "Automatic refunds",
     body: (
       <p>
-        Our delivery partner reports most failed deliveries and reversed trades to us directly. In those cases the lot turns to{" "}
-        “Refund pending” on your <Link href="/account/orders">order page</Link> and the refund follows without you writing
-        to us at all.
+        If an item becomes unavailable after payment or is undelivered {F.deliveryDeadlineHours} hours after payment confirmation, we
+        cancel and refund the affected item automatically. We also process refunds when we confirm an eligible Steam trade reversal. We
+        email you when we issue the refund.
       </p>
     ),
   },
